@@ -1,0 +1,21 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  host: localhost
+  username: postgres   # your PostgreSQL username
+  password: 4352
+  pool: 5
+
+development:
+  <<: *default
+  database: twitter_clone_development
+
+test:
+  <<: *default
+  database: twitter_clone_test
+
+production:
+  <<: *default
+  database: twitter_clone_production
+  username: twitter_clone
+  password: <%= ENV['TWITTER_CLONE_DATABASE_PASSWORD'] %>

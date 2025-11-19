@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>TwitterClone</title>
+  <%= csrf_meta_tags %>
+  <%= javascript_importmap_tags %>
+  <%= csp_meta_tag %>
+  <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+</head>
+<body>
+  <header>
+    <h1>TwitterClone</h1>
+    <nav>
+      <%= link_to "Home", root_path %> |
+      <%= link_to "New Tweet", new_post_path %>
+    </nav>
+    <hr>
+  </header>
+
+  <main>
+    <% if notice %>
+      <p style="color: green;"><%= notice %></p>
+    <% end %>
+    <%= yield %>
+  </main>
+
+  <footer>
+    <hr>
+    <p>&copy; 2025 TwitterClone</p>
+  </footer>
+</body>
+</html>
